@@ -1,0 +1,30 @@
+{
+  "info": {
+    "name": "SAP Enterprise AI Workbench — local mock",
+    "description": "Synthetic local mock requests only. Live SAP gates are closed by default. RequestAudits exposes sanitized status, token, finish-reason and stage-presence diagnostics. Do not replace the mock base URL with a company endpoint without authorization.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:4004/workbench" },
+    { "key": "model", "value": "anthropic--claude-4.5-haiku" }
+  ],
+  "auth": { "type": "basic", "basic": [{ "key": "username", "value": "developer", "type": "string" }, { "key": "password", "value": "", "type": "string" }] },
+  "item": [
+    { "name": "Metadata", "request": { "method": "GET", "url": "{{baseUrl}}/$metadata" } },
+    { "name": "Capabilities and provider mode", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{}" }, "url": "{{baseUrl}}/capabilities" } },
+    { "name": "Chat (mock)", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"model\":\"{{model}}\",\"systemPrompt\":\"Synthetic examples only.\",\"userPrompt\":\"Explain a synthetic inventory discrepancy.\",\"historyJson\":\"[]\",\"temperature\":0.2,\"maxTokens\":128}" }, "url": "{{baseUrl}}/chat" } },
+    { "name": "Explore (read only)", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{}" }, "url": "{{baseUrl}}/explore" } },
+    { "name": "Analyze synthetic incident", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"model\":\"{{model}}\",\"description\":\"Synthetic lot SYN-042 shows a warehouse inventory count of 98 units while the system records 100 units. The lot is held for independent review.\"}" }, "url": "{{baseUrl}}/analyzeIncident" } },
+    { "name": "Retrieve synthetic guidance", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"model\":\"{{model}}\",\"question\":\"What should happen after a temperature excursion?\"}" }, "url": "{{baseUrl}}/retrieve" } },
+    { "name": "Index synthetic corpus (mock, editor)", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{}" }, "url": "{{baseUrl}}/indexSyntheticCorpus" } },
+    { "name": "Knowledge status", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{}" }, "url": "{{baseUrl}}/knowledgeStatus" } },
+    { "name": "Semantic search (mock)", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"question\":\"What should happen after a temperature excursion?\",\"mode\":\"semantic\",\"topK\":3,\"threshold\":0.25}" }, "url": "{{baseUrl}}/knowledgeSearch" } },
+    { "name": "Grounded RAG answer (mock)", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"question\":\"What should happen after a temperature excursion?\",\"model\":\"{{model}}\",\"mode\":\"hybrid\",\"topK\":3,\"threshold\":0.25}" }, "url": "{{baseUrl}}/knowledgeAsk" } },
+    { "name": "Prompt templates", "request": { "method": "GET", "url": "{{baseUrl}}/PromptTemplates?$top=20" } },
+    { "name": "Save local prompt version (editor)", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"name\":\"Fictional SOP\",\"systemPrompt\":\"Synthetic examples only.\",\"userPrompt\":\"Summarize the synthetic inventory discrepancy.\",\"model\":\"anthropic--claude-4.5-haiku\"}" }, "url": "{{baseUrl}}/savePromptVersion" } },
+    { "name": "Studio preview (local, no AI call)", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"configJson\":\"{\\\"model\\\":\\\"anthropic--claude-4.5-haiku\\\",\\\"template\\\":\\\"Classify the fictional record: {{?record}}\\\",\\\"variables\\\":{\\\"record\\\":\\\"Synthetic educational example. Fictional lot SYN-LOT-009 differs by 4 units.\\\"},\\\"inputFilter\\\":false,\\\"outputFilter\\\":false,\\\"filterThreshold\\\":\\\"ALLOW_SAFE\\\",\\\"masking\\\":\\\"none\\\",\\\"structured\\\":true}\"}" }, "url": "{{baseUrl}}/studioPreview" } },
+    { "name": "Studio run (mock only by default)", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"configJson\":\"{\\\"model\\\":\\\"anthropic--claude-4.5-haiku\\\",\\\"template\\\":\\\"Classify the fictional record: {{?record}}\\\",\\\"variables\\\":{\\\"record\\\":\\\"Synthetic educational example. Fictional lot SYN-LOT-009 differs by 4 units.\\\"},\\\"inputFilter\\\":false,\\\"outputFilter\\\":false,\\\"filterThreshold\\\":\\\"ALLOW_SAFE\\\",\\\"masking\\\":\\\"none\\\",\\\"structured\\\":true}\"}" }, "url": "{{baseUrl}}/studioRun" } },
+    { "name": "Native prompt registry (separate approval required)", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{}" }, "url": "{{baseUrl}}/nativePromptRegistry" } },
+    { "name": "Request audits", "request": { "method": "GET", "url": "{{baseUrl}}/RequestAudits?$top=20" } }
+  ]
+}

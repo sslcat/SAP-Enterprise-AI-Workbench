@@ -1,0 +1,8 @@
+_schema-version: '3.3'
+ID: sap-enterprise-ai-workbench-stateless-private
+extends: sap-enterprise-ai-workbench-stateless
+version: 0.1.0
+resources:
+  - name: sap-enterprise-ai-workbench-demo-aicore
+    parameters:
+      service-name: REPLACE_WITH_AUTHORIZED_EXISTING_AICORE_INSTANCE

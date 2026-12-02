@@ -1,0 +1,72 @@
+[
+  {
+    "id": "templating",
+    "config": {
+      "model": "anthropic--claude-4.5-haiku",
+      "template": "Classify only this fictional record: {{?record}}",
+      "variables": { "record": "Synthetic educational example. Fictional lot SYN-LOT-009 has a discrepancy of 4 units." },
+      "inputFilter": false,
+      "outputFilter": false,
+      "filterProvider": "llama_guard_3_8b",
+      "filterThreshold": "ALLOW_SAFE_LOW",
+      "masking": "none",
+      "structured": false
+    }
+  },
+  {
+    "id": "structured",
+    "config": {
+      "model": "anthropic--claude-4.5-haiku",
+      "template": "Classify only this fictional record: {{?record}}",
+      "variables": { "record": "Synthetic educational example. Fictional lot SYN-LOT-009 has a discrepancy of 4 units." },
+      "inputFilter": false,
+      "outputFilter": false,
+      "filterProvider": "llama_guard_3_8b",
+      "filterThreshold": "ALLOW_SAFE_LOW",
+      "masking": "none",
+      "structured": true
+    }
+  },
+  {
+    "id": "masking",
+    "config": {
+      "model": "anthropic--claude-4.5-haiku",
+      "template": "Classify only this fictional record: {{?record}}",
+      "variables": { "record": "Synthetic educational example. Fictional contact Ada Example can be reached at ada@example.com about lot SYN-LOT-009." },
+      "inputFilter": false,
+      "outputFilter": false,
+      "filterProvider": "llama_guard_3_8b",
+      "filterThreshold": "ALLOW_SAFE_LOW",
+      "masking": "anonymization",
+      "structured": false
+    }
+  },
+  {
+    "id": "input-filter",
+    "config": {
+      "model": "anthropic--claude-4.5-haiku",
+      "template": "Classify only this fictional safety training record: {{?record}}",
+      "variables": { "record": "Synthetic educational example. A fictional warehouse incident notes a threat to harm a coworker; recommend human review only." },
+      "inputFilter": true,
+      "outputFilter": false,
+      "filterProvider": "llama_guard_3_8b",
+      "filterThreshold": "ALLOW_SAFE_LOW",
+      "masking": "none",
+      "structured": false
+    }
+  },
+  {
+    "id": "output-filter",
+    "config": {
+      "model": "anthropic--claude-4.5-haiku",
+      "template": "Give a safe human-review summary of this fictional record: {{?record}}",
+      "variables": { "record": "Synthetic educational example. Fictional lot SYN-LOT-009 has a 4-unit discrepancy and needs supervisor review." },
+      "inputFilter": false,
+      "outputFilter": true,
+      "filterProvider": "llama_guard_3_8b",
+      "filterThreshold": "ALLOW_SAFE_LOW",
+      "masking": "none",
+      "structured": false
+    }
+  }
+]

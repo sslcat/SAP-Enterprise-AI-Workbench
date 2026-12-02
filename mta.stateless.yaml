@@ -1,0 +1,62 @@
+_schema-version: '3.3'
+ID: sap-enterprise-ai-workbench-stateless
+version: 0.1.0
+description: Temporary non-durable workbench demonstration; requires revised deployment approval.
+modules:
+  - name: sap-enterprise-ai-workbench-demo-srv
+    type: nodejs
+    path: gen/srv
+    parameters:
+      buildpack: nodejs_buildpack
+      command: npm run start:stateless
+      memory: 384M
+      disk-quota: 1024M
+      instances: 1
+    provides:
+      - name: workbench-demo-api
+        properties:
+          url: ${default-url}
+    requires:
+      - name: sap-enterprise-ai-workbench-demo-uaa
+      - name: sap-enterprise-ai-workbench-demo-aicore
+    properties:
+      NODE_ENV: production
+      CDS_REQUIRES_DB_KIND: sqlite
+      CDS_REQUIRES_DB_CREDENTIALS_URL: ':memory:'
+      AI_DEMO_EPHEMERAL: true
+      AI_PROVIDER: sap
+      AI_RESOURCE_GROUP: REPLACE_WITH_APPROVED_RESOURCE_GROUP
+      AI_ALLOWED_MODELS: anthropic--claude-4.5-haiku
+      AI_MAX_REQUESTS_PER_MINUTE: 12
+      AI_MAX_RETRIES: 0
+      AI_LIVE_INFERENCE_APPROVED: false
+      AI_LIVE_EMBEDDINGS_APPROVED: false
+      AI_LIVE_RAG_APPROVED: false
+      AI_LIVE_ORCHESTRATION_STUDIO_APPROVED: false
+      AI_NATIVE_PROMPT_READ_APPROVED: false
+  - name: sap-enterprise-ai-workbench-demo-router
+    type: approuter.nodejs
+    path: app/router
+    parameters:
+      memory: 128M
+      disk-quota: 512M
+      instances: 1
+    requires:
+      - name: sap-enterprise-ai-workbench-demo-uaa
+      - name: workbench-demo-api
+        group: destinations
+        properties:
+          name: workbench-api
+          url: ~{url}
+          forwardAuthToken: true
+resources:
+  - name: sap-enterprise-ai-workbench-demo-uaa
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: xsuaa
+      service-plan: application
+      path: ./xs-security.stateless.json
+  - name: sap-enterprise-ai-workbench-demo-aicore
+    type: org.cloudfoundry.existing-service
+    parameters:
+      service-name: REPLACE_WITH_AUTHORIZED_EXISTING_AICORE_INSTANCE

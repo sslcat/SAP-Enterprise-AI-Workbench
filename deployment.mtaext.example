@@ -1,0 +1,15 @@
+_schema-version: '3.3'
+ID: sap-enterprise-ai-workbench-private
+extends: sap-enterprise-ai-workbench
+version: 0.1.0
+modules:
+  - name: sap-enterprise-ai-workbench-srv
+    properties:
+      AI_DEPLOYMENT_ID: REPLACE_WITH_APPROVED_EXISTING_ORCHESTRATION_DEPLOYMENT_ID
+resources:
+  - name: sap-enterprise-ai-workbench-aicore
+    parameters:
+      service-name: REPLACE_WITH_APPROVED_EXISTING_AICORE_INSTANCE
+  - name: sap-enterprise-ai-workbench-db
+    parameters:
+      database_id: REPLACE_WITH_APPROVED_EXISTING_HANA_DATABASE_ID

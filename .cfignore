@@ -1,0 +1,9 @@
+.env
+.env.*
+node_modules/
+app/ui/node_modules/
+*.db
+*.sqlite
+test/
+docs/
+*.log

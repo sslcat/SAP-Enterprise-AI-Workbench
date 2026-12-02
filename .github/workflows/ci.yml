@@ -1,0 +1,46 @@
+name: Local mock validation
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    env:
+      AI_PROVIDER: mock
+      AI_LIVE_INFERENCE_APPROVED: 'false'
+      AI_LIVE_EMBEDDINGS_APPROVED: 'false'
+      AI_LIVE_RAG_APPROVED: 'false'
+      AI_LIVE_ORCHESTRATION_STUDIO_APPROVED: 'false'
+      AI_NATIVE_PROMPT_READ_APPROVED: 'false'
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install CAP dependencies
+        run: npm ci
+      - name: Install React dependencies
+        run: npm --prefix app/ui ci
+      - name: Backend tests, React tests and production build
+        run: npm run check
+      - name: Install Chromium for browser workflows
+        run: npm --prefix app/ui exec -- playwright install --with-deps chromium
+      - name: Browser workflows (mock mode only)
+        run: npm run test:e2e
+
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

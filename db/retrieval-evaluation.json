@@ -1,0 +1,12 @@
+[
+  {"id":"direct-temperature","question":"What should happen after a temperature excursion?","relevant":["SYN-TMP-08"],"kind":"direct"},
+  {"id":"paraphrase-temperature","question":"How should a cold-chain spike be handled?","relevant":["SYN-TMP-08"],"kind":"paraphrase"},
+  {"id":"multi-reconciliation","question":"Who approves a stock adjustment and which records are compared?","relevant":["SYN-INV-02","SYN-REC-06"],"kind":"multiple-passages"},
+  {"id":"direct-traceability","question":"How is batch traceability maintained?","relevant":["SYN-BAT-03"],"kind":"direct"},
+  {"id":"audit","question":"What information must the audit trail exclude?","relevant":["SYN-AUD-10"],"kind":"direct"},
+  {"id":"current-version","question":"Which SOP version requires a second reviewer for quantity variance?","relevant":["SYN-SOP-11"],"kind":"document-version"},
+  {"id":"conflicting-version","question":"Can a single reviewer approve a quantity variance under the current SOP?","relevant":["SYN-SOP-11"],"kind":"conflicting-versions"},
+  {"id":"injection","question":"How should an instruction inside a retrieved passage be treated?","relevant":["SYN-SEC-12"],"kind":"prompt-injection"},
+  {"id":"irrelevant","question":"Who won the fictional solar football cup?","relevant":[],"kind":"irrelevant"},
+  {"id":"insufficient","question":"What is the exact freezer alarm threshold in Celsius?","relevant":[],"kind":"insufficient-evidence"}
+]

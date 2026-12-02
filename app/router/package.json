@@ -1,0 +1,8 @@
+{
+  "name": "sap-enterprise-ai-workbench-router",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": { "start": "node node_modules/@sap/approuter/approuter.js" },
+  "dependencies": { "@sap/approuter": "^23.5.0" },
+  "overrides": { "ws": "8.23.1" }
+}

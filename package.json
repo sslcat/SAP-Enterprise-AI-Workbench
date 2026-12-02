@@ -1,0 +1,95 @@
+{
+  "name": "sap-enterprise-ai-workbench",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local-first SAP AI Core portfolio workbench",
+  "scripts": {
+    "start": "cds-serve",
+    "start:stateless": "cds-serve --in-memory",
+    "dev": "cds watch",
+    "db:deploy": "cds deploy --to sqlite:workbench.db",
+    "db:migrate-audit": "node scripts/migrate-local-audit.cjs",
+    "build": "npm run build:ui && cds build --production && node scripts/copy-ui-to-gen.mjs",
+    "build:ui": "npm --prefix app/ui run build && node scripts/copy-ui.mjs",
+    "build:mta:windows": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/assemble-mta.ps1",
+    "build:mta:stateless": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/assemble-mta.ps1 -Variant stateless",
+    "test": "node scripts/run-tests.mjs",
+    "test:ui": "npm --prefix app/ui test",
+    "test:e2e": "npm --prefix app/ui run test:e2e",
+    "eval:retrieval": "node scripts/evaluate-retrieval.js",
+    "eval:knowledge": "node scripts/evaluate-knowledge.js",
+    "eval:rag-safety": "node scripts/evaluate-rag-safety.js",
+    "simulate:lifecycle": "node scripts/simulate-lifecycle.cjs",
+    "check": "npm run build && npm test && npm run test:ui"
+  },
+  "dependencies": {
+    "@cap-js/hana": "^2.8.3",
+    "@cap-js/sqlite": "^2.0.0",
+    "@sap-ai-sdk/ai-api": "^2.18.0",
+    "@sap-ai-sdk/foundation-models": "^2.18.0",
+    "@sap-ai-sdk/orchestration": "^2.18.0",
+    "@sap-ai-sdk/prompt-registry": "~2.18.0",
+    "@sap/cds": "^9.4.0",
+    "@sap/xssec": "^4.16.0",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "@cap-js/cds-test": "^1.0.2",
+    "@sap/cds-dk": "^9.4.0"
+  },
+  "overrides": {
+    "tar": "8.0.5"
+  },
+  "cds": {
+    "requires": {
+      "db": {
+        "[development]": {
+          "kind": "sqlite",
+          "credentials": {
+            "url": "workbench.db"
+          }
+        },
+        "[test]": {
+          "kind": "sqlite",
+          "credentials": {
+            "url": ":memory:"
+          }
+        },
+        "[production]": {
+          "kind": "hana"
+        }
+      },
+      "auth": {
+        "kind": "mocked",
+        "users": {
+          "developer": {
+            "password": "",
+            "roles": [
+              "WorkbenchUser",
+              "WorkbenchEditor",
+              "WorkbenchReviewer"
+            ]
+          },
+          "viewer": {
+            "password": "",
+            "roles": [
+              "WorkbenchUser"
+            ]
+          },
+          "*": false
+        },
+        "[production]": {
+          "kind": "xsuaa"
+        }
+      }
+    },
+    "features": {
+      "assert_integrity": "db"
+    },
+    "server": {
+      "body_parser": {
+        "limit": "64kb"
+      }
+    }
+  }
+}

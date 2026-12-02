@@ -1,0 +1,14 @@
+{
+  "xsappname": "sap-enterprise-ai-workbench",
+  "tenant-mode": "dedicated",
+  "scopes": [
+    { "name": "$XSAPPNAME.WorkbenchUser", "description": "Use the AI workbench" },
+    { "name": "$XSAPPNAME.WorkbenchEditor", "description": "Edit local prompt templates" },
+    { "name": "$XSAPPNAME.WorkbenchReviewer", "description": "Review synthetic incident suggestions" }
+  ],
+  "role-templates": [
+    { "name": "WorkbenchUser", "description": "Use the workbench", "scope-references": ["$XSAPPNAME.WorkbenchUser"] },
+    { "name": "WorkbenchEditor", "description": "Edit templates", "scope-references": ["$XSAPPNAME.WorkbenchUser", "$XSAPPNAME.WorkbenchEditor"] },
+    { "name": "WorkbenchReviewer", "description": "Review incidents", "scope-references": ["$XSAPPNAME.WorkbenchUser", "$XSAPPNAME.WorkbenchReviewer"] }
+  ]
+}
